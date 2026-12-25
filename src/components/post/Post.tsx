@@ -28,11 +28,21 @@ const PositonWrapper = styled.div(
   `
 )
 
-const PostWrapper = styled.div`
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-template-rows: auto auto auto auto;
-  ${layer}
+const PostWrapper = styled.div(
+  ({ theme }) => css`
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto;
+    ${layer}
+    border: 1px solid ${theme.colors.layerBgHighlight};
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px -18px #000000cc;
+    transition: border-color ${theme.timings.transitionTime} ease;
+
+    :hover {
+      border-color: ${theme.colors.subduedText};
+    }
 
   // Set area of media and overlay
     img, video {
@@ -44,7 +54,8 @@ const PostWrapper = styled.div`
     grid-area: 1/1/2/2;
     z-index: ${ZIndex.OVERLAY};
   }
-`
+  `
+)
 
 export function ListPost(props: r34.Post & LayoutElementProps & { index: number }) {
   const {

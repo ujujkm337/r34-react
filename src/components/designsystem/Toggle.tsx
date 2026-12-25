@@ -1,17 +1,17 @@
 import React, { MouseEventHandler } from 'react'
 import styled, { css, DefaultTheme } from 'styled-components'
 import { supportsAspectRatio } from '../../data/browserUtils'
-import { defaultBorder } from '../../styled/mixins/theming'
 
 const Track = styled.div(
-  (props) => css`
+  (props: { value: boolean; theme: DefaultTheme }) => css`
     height: 24px;
-    width: 50px;
-    ${defaultBorder(props)}
+    width: 44px;
+    border: none;
     border-radius: 30px;
-    background-color: transparent;
-    transition: transform ${props.theme.timings.longTransitionTime} ease-in-out;
+    background-color: ${props.value ? props.theme.colors.accentColor : props.theme.colors.layerBgHighlight};
+    transition: background-color ${props.theme.timings.longTransitionTime} ease-in-out;
     cursor: pointer;
+    flex-shrink: 0;
   `
 )
 
@@ -33,10 +33,12 @@ function circle() {
 const Thumb = styled.div(
   (props: { value: boolean; theme: DefaultTheme }) => css`
     ${circle()}
-    background-color: ${props.value ? props.theme.colors.accentColor : props.theme.colors.toggleOff};
+    background-color: ${props.value ? props.theme.colors.backgroundColor : props.theme.colors.text};
     border-radius: 100px;
+    margin: 2px;
+    height: 20px;
     transition: all 0.2s ease-in-out;
-    transform: translate(${props.value ? '26px' : '0px'});
+    transform: translate(${props.value ? '20px' : '0px'});
   `
 )
 
@@ -49,7 +51,7 @@ export default function Toggle(props: ToggleProps) {
   const { value, onToggle } = props
 
   return (
-    <Track onClick={onToggle} role='checkbox' aria-checked={value}>
+    <Track value={value} onClick={onToggle} role='checkbox' aria-checked={value}>
       <Thumb value={value} />
     </Track>
   )

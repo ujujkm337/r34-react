@@ -1,7 +1,7 @@
 import React from 'react'
 import * as r34 from 'r34-types'
 import { useDispatch, useSelector } from 'react-redux'
-import styled, { css, DefaultTheme } from 'styled-components'
+import styled from 'styled-components'
 import useThrottledEffect from 'use-throttled-effect'
 import { bias, isSupertag, serializeTagname } from '../../data/tagUtils'
 import useModifier from '../../hooks/useModifier'
@@ -12,27 +12,12 @@ import { AddButton, ModifierButton } from '../designsystem/Buttons'
 import DropdownList from './DropdownList'
 import TagInput from './TagInput'
 
-const TagSelectorWrapper = styled.form(
-  (props: { closed: boolean; ref: (ref: HTMLInputElement) => void; theme: DefaultTheme }) => css`
-    display: flex;
-    background: white;
-    ${props.closed
-      ? css`
-          border-radius: ${props.theme.dimensions.borderRadius};
-        `
-      : css`
-          border-radius: ${props.theme.dimensions.borderRadius} ${props.theme.dimensions.borderRadius} 0 0;
-
-          > ${AddButton} {
-            border-radius: 0 ${props.theme.dimensions.borderRadius} 0 0;
-          }
-
-          > ${ModifierButton} {
-            border-radius: ${props.theme.dimensions.borderRadius} 0 0 0;
-          }
-        `}
-  `
-)
+const TagSelectorWrapper = styled.form`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+`
 
 interface TagSelectorProps {
   showSupertags: boolean
@@ -95,7 +80,7 @@ export default function TagSelector(props: TagSelectorProps) {
   const preventDefault = React.useCallback((e) => e.preventDefault(), [])
 
   return (
-    <TagSelectorWrapper ref={setTagSelectorRef} closed={!showList} onSubmit={preventDefault}>
+    <TagSelectorWrapper ref={setTagSelectorRef} onSubmit={preventDefault}>
       <ModifierButton onClick={nextModifier} aria-label='Tag Modifier' title='Cycle tag modifier'>
         {modifier}
       </ModifierButton>

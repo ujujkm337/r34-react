@@ -8,22 +8,31 @@ import { formatCount, formatTagname } from '../../misc/formatting'
 const EntryWrapper = styled.div(
   ({ theme }) => css`
     display: grid;
-    grid-template-columns: 48px 1fr auto;
-    background: ${theme.colors.backgroundColor2};
-    padding: ${theme.dimensions.bigSpacing} 0;
+    grid-template-columns: 44px 1fr auto;
+    background: transparent;
+    padding: 10px 4px;
     align-items: center;
     cursor: pointer;
+    transition: background ${theme.timings.transitionTime} ease;
+
+    :hover {
+      background: ${theme.colors.backgroundColor2};
+    }
   `
 )
 
 const Name = styled.span`
   grid-column: 2/3;
+  font-weight: 600;
 `
 
 const Count = styled.span(
   ({ theme }) => css`
     grid-column: 3/4;
     padding-right: ${theme.dimensions.bigSpacing};
+    color: ${theme.colors.subduedText};
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
   `
 )
 

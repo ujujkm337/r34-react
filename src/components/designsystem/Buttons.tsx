@@ -1,7 +1,7 @@
 import styled, { css } from 'styled-components'
 import { buttonBaseStyle } from '../../styled/mixins/layout'
 import { dropShadow } from '../../styled/mixins/shadow'
-import { defaultBorder, primary, transitionAll } from '../../styled/mixins/theming'
+import { primary, transitionAll } from '../../styled/mixins/theming'
 
 const TextButton = styled.button`
   ${buttonBaseStyle}
@@ -11,11 +11,13 @@ export const LinkButton = styled.a(
   ({ theme }) => css`
     ${buttonBaseStyle}
 
-    gap: ${theme.dimensions.bigSpacing};
-    padding: 0 ${theme.dimensions.hugeSpacing};
+    gap: 8px;
+    padding: 0 18px;
     background-color: ${theme.colors.layerBg};
-    border-radius: ${theme.dimensions.borderRadius};
+    border: 1px solid ${theme.colors.layerBgHighlight};
+    border-radius: 10px;
     color: ${theme.colors.text};
+    font-weight: 600;
 
     :visited {
       color: ${theme.colors.text} !important;
@@ -54,9 +56,15 @@ export const InvisButton = styled.button(
 export const PrimaryButton = styled(TextButton)(
   ({ theme }) => css`
     ${primary}
+    font-weight: 700;
+    gap: 8px;
+    padding: 0 20px;
+    border-radius: 10px;
 
-    gap: ${theme.dimensions.bigSpacing};
-    padding: 0 ${theme.dimensions.hugeSpacing};
+    :hover {
+      filter: none;
+      background-color: ${theme.colors.accentColorHover};
+    }
   `
 )
 
@@ -66,23 +74,28 @@ export const BlockButton = styled(PrimaryButton)`
 
 export const AddButton = styled(PrimaryButton)(
   ({ theme }) => css`
-    border-radius: 0 ${theme.dimensions.borderRadius} ${theme.dimensions.borderRadius} 0;
+    border-radius: ${theme.dimensions.borderRadius};
     min-width: ${theme.dimensions.blockHeight};
+    padding: 0;
+    flex-shrink: 0;
   `
 )
 
 export const ModifierButton = styled(TextButton)(
   ({ theme }) => css`
     background-color: transparent;
-    min-width: 48px;
-    font-size: 24px;
+    min-width: ${theme.dimensions.blockHeight};
+    padding: 0;
+    font-size: 22px;
+    font-weight: 600;
+    color: ${theme.colors.accentColor};
+    border: 1px solid ${theme.colors.layerBgHighlight};
+    border-radius: ${theme.dimensions.borderRadius};
+    flex-shrink: 0;
 
-    :focus {
-      text-decoration: none;
+    :hover {
+      border-color: ${theme.colors.accentColor};
+      background: ${theme.colors.accentColor}12;
     }
-
-    ${defaultBorder}
-    border-right-width: 0;
-    border-radius: ${theme.dimensions.borderRadius} 0 0 ${theme.dimensions.borderRadius};
   `
 )

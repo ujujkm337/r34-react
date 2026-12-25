@@ -8,14 +8,17 @@ import { SolidSurface } from '../designsystem/Surface'
 const CookieWrapper = styled(SolidSurface)(
   ({ theme }) => css`
     position: sticky;
-    bottom: 0;
-    left: 0;
-    width: 100%;
+    bottom: 12px;
+    width: calc(100% - 24px);
+    max-width: 960px;
+    margin: 0 auto 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
     color: ${theme.colors.text};
     background: ${theme.colors.layerBgSolid};
+    box-shadow: 0 18px 40px -12px #000000cc;
     z-index: ${ZIndex.COOKIEBAR};
   `
 )

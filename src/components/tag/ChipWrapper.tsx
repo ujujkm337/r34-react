@@ -38,14 +38,27 @@ export const ChipWrapper = styled.div(
   (props: { active: TagIsActive; collapsed: boolean; theme: DefaultTheme }) =>
     css`
       cursor: pointer;
-      border: ${props.theme.colors.accentColor} ${props.theme.dimensions.borderWidth} solid;
       ${flexRowWithGap({ theme: props.theme })}
       ${switchingColors(props.active, props.collapsed, props.theme)}
-      padding: 0 ${props.theme.dimensions.bigSpacing};
-      height: ${props.theme.dimensions.blockHeight};
-      border-radius: ${dropdownBorderRadius(props.collapsed, props.theme)};
-      font-size: ${props.theme.fontSizes.content};
+      padding: 0 14px;
+      height: 36px;
+      border-radius: ${props.active === 'no' ? '10px' : dropdownBorderRadius(props.collapsed, props.theme)};
+      font-size: 13px;
+      font-weight: 600;
       user-select: none;
+      transition: background-color ${props.theme.timings.transitionTime} ease, border-color ${props.theme.timings.transitionTime} ease;
+
+      ${props.active === 'no'
+        ? css`
+            border-color: ${props.theme.colors.layerBgHighlight};
+            color: ${props.theme.colors.text};
+
+            :hover {
+              border-color: ${props.theme.colors.accentColor};
+              color: ${props.theme.colors.accentColor};
+            }
+          `
+        : ''}
 
       ${props.collapsed
         ? ''

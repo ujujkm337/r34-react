@@ -33,12 +33,14 @@ const ListWrapper = styled.div(
     ${flexColumn()}
     ${flexColumnGap('1px')}
     ${sizeAndPosition(tagSelectorRef)};
-    background: lightgrey;
+    background: ${theme.colors.layerBgSolid};
     box-sizing: border-box;
-    border: ${theme.dimensions.borderWidth} ${theme.colors.accentColor} solid;
+    border: 1px solid ${theme.colors.layerBgHighlight};
     border-top: none;
-    border-radius: 0 0 3px 3px;
-    color: black;
+    border-radius: 0 0 ${theme.dimensions.borderRadius} ${theme.dimensions.borderRadius};
+    color: ${theme.colors.text};
+    box-shadow: 0 18px 40px -12px #000000aa;
+    overflow-y: auto;
     z-index: ${ZIndex.DROPDOWN};
 
     ${dropdownScrollbar}

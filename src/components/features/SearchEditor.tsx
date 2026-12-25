@@ -14,6 +14,8 @@ const ConfigWrapper = styled.section`
   ${flexColumn}
   ${defaultSpacing}
   ${centeredMaxWidth}
+  padding-left: 20px;
+  padding-right: 20px;
 `
 
 export default function SearchEditor(props: { onLoad: () => void }) {

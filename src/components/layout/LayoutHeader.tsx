@@ -7,41 +7,57 @@ import LayoutElementProps from './LayoutElementProps'
 import { NO_OP } from '../../data/types'
 import SearchPlaceholder from '../widgets/SearchPlaceholder'
 import ResultsTitle from '../widgets/ResultsTitle'
-import { defaultSpacing } from '../../styled/mixins/gap'
 import { centeredMaxWidth, flexColumn } from '../../styled/mixins/layout'
 import styled, { css } from 'styled-components'
-import { Faded, Title } from '../designsystem/Text'
-import { Surface } from '../designsystem/Surface'
 
-const NewsContainter = styled.div`
+const HeroContainer = styled.div`
   ${flexColumn}
-  ${defaultSpacing}
+  gap: 10px;
   ${centeredMaxWidth}
+  padding: 48px 20px 8px;
 `
 
-const NewsTitle = styled(Title)`
-  ${({ theme }) => css`
-    padding-top: ${theme.dimensions.hugeSpacing};
-  `}
-`
+const HeroTitle = styled.h1(
+  ({ theme }) => css`
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    color: ${theme.colors.text};
+    margin: 0;
+  `
+)
 
-const NewsGrid = styled(Surface)`
-  grid-template-columns: auto 1fr;
-  grid-template-rows: auto auto;
-  row-gap: 4px;
-  align-items: center;
-`
+const HeroAccent = styled.span(
+  ({ theme }) => css`
+    color: ${theme.colors.accentColor};
+    font-size: inherit;
+    font-weight: inherit;
+    font-family: inherit;
+  `
+)
 
-const Logo = styled.img`
-  height: 60px;
-  grid-row: span 2;
-`
+const HeroSub = styled.p(
+  ({ theme }) => css`
+    max-width: 560px;
+    color: ${theme.colors.subduedText};
+    font-size: 16px;
+    line-height: 1.55;
+    margin: 0;
+  `
+)
 
-// const Logo = styled(GoogleIcon)`
-//   height: 60px;
-//   min-width: 40px;
-//   grid-row: span 2;
-// `
+const HeroEyebrow = styled.span(
+  ({ theme }) => css`
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: ${theme.colors.accentColor};
+    margin-bottom: 4px;
+  `
+)
 
 export default function LayoutHeader({ onLoad = NO_OP, virtualRef, style }: LayoutElementProps) {
   const count = useSelector(selectCount)
@@ -56,34 +72,16 @@ export default function LayoutHeader({ onLoad = NO_OP, virtualRef, style }: Layo
     <div onLoad={onLoad} ref={virtualRef} style={style} role='row'>
       <Header />
 
-      <NewsContainter>
-        <NewsTitle>News</NewsTitle>
-        <NewsGrid>
-          <Logo
-            src='https://raw.githubusercontent.com/kurozenzen/kurosearch/main/static/favicon.svg'
-            alt='kurosearch'
-          />
-          <b>
-            Check out <a href='https://kurosearch.com'>kurosearch.com</a>
-          </b>
-          <Faded>
-            A re-imagined version of R34-React that I am building. In the long term, it is meant as a replacement for
-            Rule34 React. Feel free to ask questions on{' '}
-            <a href='https://discord.gg/yyJFG5PVBZ' target='blank'>
-              Discord
-            </a>
-            .
-          </Faded>
-        </NewsGrid>
-        {/* <NewsGrid>
-          <Logo />
-          <b>We are hitting rate limits with Google Storage</b>
-          <Faded>
-            I have had to partially disable the automatic preference/settings syncing to avoid paying huge amounts of
-            money. This will only affect you if you are logged in with Google. Sorry 😐
-          </Faded>
-        </NewsGrid> */}
-      </NewsContainter>
+      <HeroContainer>
+        <HeroEyebrow>rule34.703070.xyz</HeroEyebrow>
+        <HeroTitle>
+          Rule34, without <HeroAccent>the clutter.</HeroAccent>
+        </HeroTitle>
+        <HeroSub>
+          A fast, distraction-free way to search millions of posts by tag. Clean layout, keyboard friendly, built for
+          any screen.
+        </HeroSub>
+      </HeroContainer>
 
       <SearchEditor onLoad={onLoad} />
       {count > 0 ? <ResultsTitle /> : <SearchPlaceholder />}

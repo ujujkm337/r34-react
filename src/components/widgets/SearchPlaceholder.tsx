@@ -1,9 +1,7 @@
 import React from 'react'
-import { RandomSponsoring } from './SponsoringButtons'
 import styled, { css } from 'styled-components'
 import RandomTip from './RandomTip'
 import { flexColumnWithGap } from '../../styled/mixins/layout'
-import UpdateHighlight from './UpdateHighlight'
 
 const Placeholder = styled.div(
   ({ theme }) => css`
@@ -23,9 +21,7 @@ const Placeholder = styled.div(
 export default function SearchPlaceholder() {
   return (
     <Placeholder>
-      <UpdateHighlight />
       <RandomTip />
-      <RandomSponsoring />
     </Placeholder>
   )
 }

@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom'
 import styled, { css, useTheme } from 'styled-components'
 import { RouteName } from '../../data/types'
 import { usePageTitle } from '../../hooks/usePageTitle'
-import { DiscordIcon, GithubIcon, PrivacyIcon, TermsIcon } from '../../icons/FontAwesomeIcons'
-import R34Icon from '../../icons/R34Icon'
+import { GithubIcon, PrivacyIcon, TermsIcon } from '../../icons/FontAwesomeIcons'
+import BrandMark from '../../icons/BrandMark'
 import { buttonBaseStyle, multilineList } from '../../styled/mixins/layout'
 import { LinkButton } from '../designsystem/Buttons'
 import { DefaultPageColumn } from '../designsystem/DefaultPageColumn'
@@ -13,7 +13,6 @@ import { HorizontalLine } from '../designsystem/Lines'
 import { Faded, Title } from '../designsystem/Text'
 import TitledSurface from '../designsystem/TitledSurface'
 import Header from '../features/Header'
-import { KofiButton, PatreonButton } from '../widgets/SponsoringButtons'
 
 const AboutSurface = styled(TitledSurface)`
   grid-template-rows: auto auto auto auto 1fr;
@@ -21,28 +20,17 @@ const AboutSurface = styled(TitledSurface)`
   padding: ${({ theme }) => theme.dimensions.hugeSpacing};
 `
 
-const ProfilePicture = styled.img`
-  border-radius: 1000px;
-  height: 100px;
-  width: 100px;
-  grid-area: 1/1/4/2;
-`
-
-const AppLogo = styled(R34Icon)`
-  height: 100px;
-  width: 100px;
+const AppLogo = styled(BrandMark)`
+  height: 84px;
+  width: 84px;
   grid-area: 1/1/4/2;
 `
 
 const Name = styled(Title)`
   text-align: left;
-  grid-area: 1/2/2/3;
-`
-
-const Username = styled(Faded)`
-  text-align: left;
-  align-self: center;
-  grid-area: 1/3/2/4;
+  grid-area: 1/2/2/4;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 `
 
 const ShortDesc = styled(Faded)`
@@ -65,12 +53,11 @@ const Body = styled.div`
   grid-area: 5/1/6/4;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-
-  p {
-    line-height: 20px;
-  }
+  gap: 10px;
+  color: ${({ theme }) => theme.colors.subduedText};
+  line-height: 1.6;
 `
+
 const AdditionalLinks = styled.div`
   ${multilineList}
   place-content: center;
@@ -84,13 +71,15 @@ const FadedLink = styled(Link)(
     :visited {
       color: ${theme.colors.subduedText};
     }
+
+    :hover {
+      color: ${theme.colors.text};
+    }
   `
 )
 
-const ButtonList = styled(FlexRow)``
-
 export default function About() {
-  usePageTitle('Rule34 React - About')
+  usePageTitle('Rule34 — About')
 
   const iconColor = useTheme().colors.text
 
@@ -98,64 +87,34 @@ export default function About() {
     <FlexColumn>
       <Header />
       <DefaultPageColumn>
-        <AboutSurface title='The App' compact>
-          <AppLogo size={100} />
-          <Name>Rule34 React</Name>
-          <ShortDesc>Here are some links</ShortDesc>
-          <ButtonList>
-            <LinkButton href='https://github.com/kurozenzen/r34-react' target='_newtab'>
+        <AboutSurface title='The app' compact>
+          <AppLogo size={84} />
+          <Name>Rule34</Name>
+          <ShortDesc>Hosted at rule34.703070.xyz</ShortDesc>
+          <FlexRow>
+            <LinkButton href='https://github.com/ujujkm337/r34-react' target='_blank' rel='noopener noreferrer'>
               <GithubIcon color={iconColor} />
-              Frontend
+              Source
             </LinkButton>
-            <LinkButton href='https://github.com/kurozenzen/r34-json-api'>
-              <GithubIcon color={iconColor} />
-              Backend
-            </LinkButton>
-            <LinkButton href='https://github.com/kurozenzen/r34-react/issues/new?template=bug_report.md'>
-              <GithubIcon color={iconColor} />
-              Bug Report
-            </LinkButton>
-            <LinkButton href='https://github.com/kurozenzen/r34-react/issues/new?template=feature_request.md'>
-              <GithubIcon color={iconColor} />
-              Feature Request
-            </LinkButton>
-          </ButtonList>
+          </FlexRow>
           <Divider />
           <Body>
-            <p>A simple yet powerful search tool for rule34.xxx.</p>
             <p>
-              The aim of this web application is to provide a more enjoyable experience while browsing rule34 on mobile
-              devices. The sites main feature is an easy-to-use, tag-based search.
+              A clean, fast browser for rule34.xxx. Search by tag, filter by rating and sort results the way you want.
+            </p>
+            <p>
+              This is a self-hosted fork of the open-source Rule34 React project, running as a static site on GitHub
+              Pages with content loaded from the public rule34 API.
             </p>
           </Body>
         </AboutSurface>
-        <AboutSurface title='Me' compact>
-          <ProfilePicture
-            src={`https://avatars.githubusercontent.com/u/44543171?s=400&u=fbda1f0794336c90624d2005d8fd24a5ecb1e5fd&v=4`}
-          />
-          <Name>Zen Kuro</Name>
-          <Username>(kurozenzen)</Username>
-          <ShortDesc>Here are some links</ShortDesc>
-          <ButtonList>
-            <LinkButton href='https://github.com/kurozenzen'>
-              <GithubIcon color={iconColor} />
-              GitHub
-            </LinkButton>
-            <LinkButton href='https://discord.gg/yyJFG5PVBZ'>
-              <DiscordIcon color={iconColor} />
-              Discord
-            </LinkButton>
-            <KofiButton id='V7V73PWW9' label='Ko-fi' />
-            <PatreonButton name='kurozenzen' label='Patreon' />
-          </ButtonList>
-          <Divider />
-          <Body>
-            <p>Hi my name is Zen. I made this website. I hope you like it.</p>
+        <AboutSurface title='Disclaimer' compact>
+          <Body style={{ gridArea: '1/1/2/4' }}>
             <p>
-              Feel free to ping me on discord or write me an email if you wanna get in touch. I am usually quite
-              friendly.
+              This site is not affiliated with rule34.xxx or with the original Rule34 React authors. All content is
+              provided by third-party services and is intended for adults only.
             </p>
-            <p>That's all. Have a nice day.</p>
+            <p>You must be at least 18 years old to use this site.</p>
           </Body>
         </AboutSurface>
         <AdditionalLinks>

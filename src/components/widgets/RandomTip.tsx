@@ -8,8 +8,17 @@ import { Faded } from '../designsystem/Text'
 const TipWrapper = styled.div(
   ({ theme }) => css`
     text-align: center;
-    padding: ${theme.dimensions.hugeSpacing};
+    padding: 14px 20px;
     max-width: ${theme.dimensions.bodyWidth};
+    width: 100%;
+    border: 1px dashed ${theme.colors.layerBgHighlight};
+    border-radius: 12px;
+    cursor: pointer;
+    transition: border-color ${theme.timings.transitionTime} ease;
+
+    :hover {
+      border-color: ${theme.colors.accentColor};
+    }
   `
 )
 

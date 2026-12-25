@@ -22,7 +22,8 @@ import {
   selectSupertagModalOpen,
 } from './redux/selectors'
 import { persistor, store } from './redux/store'
-import { themes, defaultThemeId } from 'r34-branding'
+import { defaultThemeId } from 'r34-branding'
+import { brandThemes } from './theme'
 
 const About = React.lazy(() => import('./components/pages/About'))
 const Privacy = React.lazy(() => import('./components/pages/Privacy'))
@@ -50,7 +51,7 @@ function ThemedApp() {
   const isCellularWarningModalOpen = useSelector(selectCellularWarningModalOpen)
   const isSupertagModalOpen = useSelector(selectSupertagModalOpen)
   const themeId = useSelector(selectActiveThemeId)
-  const theme = themes[themeId || defaultThemeId]
+  const theme = brandThemes[themeId || defaultThemeId] || brandThemes[defaultThemeId]
 
   // useLoadPreferences()
 

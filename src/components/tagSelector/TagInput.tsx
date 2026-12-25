@@ -3,13 +3,26 @@ import styled, { css } from 'styled-components'
 
 const Input = styled.input(
   (props) => css`
-    width: 100%;
-    border: none;
+    flex: 1;
+    min-width: 0;
+    height: ${props.theme.dimensions.blockHeight};
+    padding: 0 16px;
+    border: 1px solid ${props.theme.colors.layerBgHighlight};
+    border-radius: ${props.theme.dimensions.borderRadius};
     outline: none;
-    background: none;
+    background: ${props.theme.colors.backgroundColor};
+    color: ${props.theme.colors.text};
     font-size: ${props.theme.fontSizes.content};
-    border-top: ${props.theme.colors.accentColor} ${props.theme.dimensions.borderWidth} solid;
-    border-bottom: ${props.theme.colors.accentColor} ${props.theme.dimensions.borderWidth} solid;
+    transition: border-color ${props.theme.timings.transitionTime} ease, box-shadow ${props.theme.timings.transitionTime} ease;
+
+    ::placeholder {
+      color: ${props.theme.colors.subduedText};
+    }
+
+    :focus {
+      border-color: ${props.theme.colors.accentColor};
+      box-shadow: 0 0 0 3px ${props.theme.colors.accentColor}22;
+    }
   `
 )
 
