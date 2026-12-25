@@ -73,7 +73,7 @@ export default function LayoutHeader({ onLoad = NO_OP, virtualRef, style }: Layo
       <Header />
 
       <HeroContainer>
-        <HeroEyebrow>rule34.703070.xyz</HeroEyebrow>
+        <HeroEyebrow>РУЛ34 · RULE34.703070.XYZ</HeroEyebrow>
         <HeroTitle>
           Rule34, without <HeroAccent>the clutter.</HeroAccent>
         </HeroTitle>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
   <head>
     <!-- Config -->
     <meta charset="utf-8" />
@@ -7,28 +7,63 @@
     <meta name="referrer" content="no-referrer" />
 
     <!-- Information -->
-    <meta name="description" content="A clean, fast browser for rule34.xxx — hosted on 703070.xyz." />
+    <title>Rule34 703070 (Рул34) — поиск по тегам | rule34.703070.xyz</title>
+    <meta
+      name="description"
+      content="Rule34 703070 (Рул34) — быстрый и удобный поиск по тегам на rule34.xxx. Фильтры, сортировка, просмотр на телефоне и компьютере. Только для взрослых 18+."
+    />
+    <meta
+      name="keywords"
+      content="рул34, рул34 703070, rule34 703070, rule34, rule34.703070.xyz, 703070, поиск rule34"
+    />
     <meta name="author" content="703070.xyz" />
     <meta name="rating" content="mature" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://rule34.703070.xyz/" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
 
     <!-- Icon -->
     <link rel="icon" type="image/svg+xml" href="%PUBLIC_URL%/favicon.svg" />
     <link rel="shortcut icon" href="%PUBLIC_URL%/favicon.svg" />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/favicon.svg" />
 
-    <!-- Google -->
-
     <!-- Link sharing -->
-    <meta property="og:description" content="A clean, fast browser for rule34.xxx." />
-    <meta property="og:title" content="Rule34 — 703070.xyz" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Rule34 703070" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:url" content="https://rule34.703070.xyz/" />
+    <meta property="og:title" content="Rule34 703070 (Рул34) — поиск по тегам" />
     <meta
-      property="og:image"
-      content="%PUBLIC_URL%/favicon.svg"
+      property="og:description"
+      content="Быстрый и удобный поиск по тегам на rule34.xxx. Только для взрослых 18+."
     />
+    <meta property="og:image" content="https://rule34.703070.xyz/favicon.svg" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Rule34 703070 (Рул34) — поиск по тегам" />
+    <meta
+      name="twitter:description"
+      content="Быстрый и удобный поиск по тегам на rule34.xxx. Только для взрослых 18+."
+    />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Rule34 703070",
+        "alternateName": ["Рул34 703070", "Rule34 — 703070.xyz", "Рул34"],
+        "url": "https://rule34.703070.xyz/",
+        "description": "Быстрый и удобный поиск по тегам на rule34.xxx. Только для взрослых 18+.",
+        "inLanguage": "ru",
+        "isFamilyFriendly": false
+      }
+    </script>
 
     <!-- PWA -->
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
@@ -37,12 +72,16 @@
 
     <!-- Essential styles-->
     <link rel="stylesheet" href="%PUBLIC_URL%/essentials.css" />
-
-    <title>Rule34 — 703070.xyz</title>
   </head>
 
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>
+      <h1>Rule34 703070 (Рул34)</h1>
+      <p>
+        Rule34 703070 — быстрый поиск по тегам на rule34.xxx. Для работы сайта включите JavaScript. Только для взрослых
+        18+.
+      </p>
+    </noscript>
     <div id="app-root" class="container"></div>
   </body>
 </html>
